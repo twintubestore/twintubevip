@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOM WANGI HACK | TWINTube</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* Matrix rain effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #00ff00;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px #00ff00;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #00cc66;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-section {
+            background-color: #0f0f0f;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+        
+        .menu-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #00ff00;
+            text-align: center;
+            border-bottom: 1px solid #00ff00;
+            padding-bottom: 10px;
+        }
+        
+        .menu-list {
+            list-style-type: none;
+        }
+        
+        .menu-item {
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #111;
+            border-left: 3px solid #00ff00;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            background-color: #002200;
+            transform: translateX(5px);
+        }
+        
+        .hack-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #003300;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hack-button:hover {
+            background-color: #00cc00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        
+        .status-display {
+            background-color: #0f0f0f;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 30px;
+            min-height: 200px;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        
+        .status-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00ff00;
+            text-align: center;
+        }
+        
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid #003300;
+            font-size: 0.9rem;
+        }
+        
+        .success {
+            color: #00ff00;
+        }
+        
+        .warning {
+            color: #ffff00;
+        }
+        
+        .error {
+            color: #ff0000;
+        }
+        
+        .scanning-animation {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #00ff00;
+            margin-right: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #00ff00;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #00cc66;
+        }
+        
+        /* Switch styles */
+        .switch-container {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #222;
+            transition: .4s;
+            border-radius: 34px;
+            border: 1px solid #00ff00;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 3px;
+            background-color: #00ff00;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #003300;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Radio button styles */
+        .radio-container {
+            margin: 10px 0;
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            cursor: pointer;
+            font-size: 1rem;
+            user-select: none;
+        }
+        
+        .radio-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #111;
+            border: 1px solid #00ff00;
+            border-radius: 50%;
+        }
+        
+        .radio-container:hover input ~ .checkmark {
+            background-color: #002200;
+        }
+        
+        .radio-container input:checked ~ .checkmark {
+            background-color: #003300;
+        }
+        
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        
+        .radio-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+        
+        .radio-container .checkmark:after {
+            top: 5px;
+            left: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff00;
+        }
+        
+        /* Scent section styles */
+        .scent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .scent-item {
+            padding: 10px;
+            background-color: #111;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .scent-item:hover {
+            background-color: #002200;
+            transform: translateY(-3px);
+        }
+        
+        .scent-item.selected {
+            background-color: #003300;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .scent-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1>HACK SERVER ROOM WANGI ©TWINTube</h1>
+            <div class="subtitle">ENEMY BOT HACK SERVER • SYSTEM • RANDOM MATCHMAKING</div>
+        </header>
+        
+        <div class="menu-container">
+            <div class="menu-section">
+                <h2 class="menu-title">SERVER OPTIONS</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">Inject Main Server Payload</li>
+                    <li class="menu-item">Bypass Security Protocols</li>
+                    <li class="menu-item">Enable Stealth Mode</li>
+                    <li class="menu-item">Override Authentication</li>
+                    <li class="menu-item">Deploy Decoy Servers</li>
+                </ul>
+            </div>
+            
+            <div class="menu-section">
+                <h2 class="menu-title">BOT HACKING</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">Enemy Bot Detection Scan</li>
+                    <li class="menu-item">Inject Bot Control Script</li>
+                    <li class="menu-item">Override Bot Command Protocol</li>
+                    <li class="menu-item">Bot Collision Avoidance</li>
+                    <li class="menu-item">Random Matchmaking Enemy Bot</li>
+                </ul>
+            </div>
+            
+            <div class="menu-section">
+                <h2 class="menu-title">FEATURE MENU HACK</h2>
+                
+                <div class="switch-container">
+                    <span>Enemy Bot Rank</span>
+                    <label class="switch">
+                        <input type="checkbox" id="stealthSwitch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <span>Enemy Bot Classic</span>
+                    <label class="switch">
+                        <input type="checkbox" id="collisionSwitch" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <span>Random Matchmaking</span>
+                    <label class="switch">
+                        <input type="checkbox" id="matchmakingSwitch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <span>Anti Fleksibel</span>
+                    <label class="switch">
+                        <input type="checkbox" id="autoHackSwitch" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <h2 class="menu-title">SERVER BOT</h2>
+                
+                <label class="radio-container">Server Bangladesh
+                    <input type="radio" name="scent" value="pine">
+                    <span class="checkmark"></span>
+                </label>
+                
+                <label class="radio-container">Server Hongkong
+                    <input type="radio" name="scent" value="lavender">
+                    <span class="checkmark"></span>
+                </label>
+                
+                <label class="radio-container">Server Estonia
+                    <input type="radio" name="scent" value="ocean">
+                    <span class="checkmark"></span>
+                </label>
+                
+                <label class="radio-container">Server Laos
+                    <input type="radio" name="scent" value="citrus">
+                    <span class="checkmark"></span>
+                </label>
+                
+                <label class="radio-container">Server Cambodia
+                    <input type="radio" name="scent" value="vanilla" checked>
+                    <span class="checkmark"></span>
+                </label>
+                
+                <div class="scent-grid">
+                    <div class="scent-item" data-scent="pine">Bangladesh</div>
+                    <div class="scent-item" data-scent="lavender">Hongkong</div>
+                    <div class="scent-item" data-scent="ocean">Estonia</div>
+                    <div class="scent-item" data-scent="citrus">Laos</div>
+                    <div class="scent-item selected" data-scent="vanilla">Cambodia</div>
+                    <div class="scent-item" data-scent="mint">Not Server</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="hack-button" id="initiateHack">ACTIVATE ENEMY BOT HACK</button>
+        
+        <div class="status-display">
+            <h2 class="status-title">HACK STATUS <span class="scanning-animation"></span></h2>
+            <div id="statusLog">
+                <div class="log-entry">System initialized. Waiting for command...</div>
+                <div class="log-entry success">Stealth mode activated</div>
+                <div class="log-entry">Scent injection protocol ready</div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        SECURE SERVER v4.2.1 | ENCRYPTION: AES-256 | STATUS: ONLINE
+    </footer>
+
+    <script>
+        // Matrix background effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const letters = '01010101010101010101010101010101010101010101010101010101010101010101';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            ctx.font = `${fontSize}px monospace`;
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 33);
+        
+        // Menu functionality
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => i.style.backgroundColor = '#111');
+                this.style.backgroundColor = '#002200';
+                addLogEntry(`Selected: ${this.textContent}`, 'success');
+            });
+        });
+        
+        // Status log functionality
+        function addLogEntry(message, type = 'normal') {
+            const log = document.getElementById('statusLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        // Switch functionality
+        const switches = document.querySelectorAll('.switch input');
+        switches.forEach(sw => {
+            sw.addEventListener('change', function() {
+                const switchName = this.parentElement.previousElementSibling.textContent;
+                const status = this.checked ? 'ENABLED' : 'DISABLED';
+                addLogEntry(`${switchName}: ${status}`, this.checked ? 'success' : 'warning');
+            });
+        });
+        
+        // Radio button functionality
+        const radios = document.querySelectorAll('input[name="scent"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    addLogEntry(`Scent injection set to: ${this.value.toUpperCase()}`, 'success');
+                    
+                    // Update scent grid selection
+                    document.querySelectorAll('.scent-item').forEach(item => {
+                        item.classList.remove('selected');
+                        if (item.getAttribute('data-scent') === this.value) {
+                            item.classList.add('selected');
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Scent grid functionality
+        document.querySelectorAll('.scent-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const scent = this.getAttribute('data-scent');
+                
+                // Update radio buttons
+                document.querySelectorAll('input[name="scent"]').forEach(radio => {
+                    if (radio.value === scent) {
+                        radio.checked = true;
+                    }
+                });
+                
+                // Update grid selection
+                document.querySelectorAll('.scent-item').forEach(i => {
+                    i.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                
+                addLogEntry(`Scent injection set to: ${scent.toUpperCase()}`, 'success');
+            });
+        });
+        
+        // Hack initiation
+        document.getElementById('initiateHack').addEventListener('click', function() {
+            this.disabled = true;
+            this.textContent = 'HACK IN PROGRESS...';
+            
+            addLogEntry('Initiating enemy bot hack sequence...', 'warning');
+            
+            // Get selected scent
+            const selectedScent = document.querySelector('input[name="scent"]:checked').value;
+            addLogEntry(`Injecting ${selectedScent} scent into enemy bots...`, 'warning');
+            
+            // Simulate hacking process
+            setTimeout(() => addLogEntry('Bypassing security protocols...', 'warning'), 1000);
+            setTimeout(() => addLogEntry('Scanning for enemy bots...', 'warning'), 2000);
+            setTimeout(() => addLogEntry('Found 12 enemy bot targets', 'success'), 3500);
+            setTimeout(() => addLogEntry('Injecting control script...', 'warning'), 4500);
+            setTimeout(() => addLogEntry('Enabling anti-collision system...', 'warning'), 6000);
+            setTimeout(() => addLogEntry('Manipulating matchmaking algorithm...', 'warning'), 7500);
+            setTimeout(() => addLogEntry('Scent distribution system activated', 'success'), 9000);
+            setTimeout(() => addLogEntry('Success! 8/12 enemy bots compromised', 'success'), 10500);
+            setTimeout(() => addLogEntry('Random matchmaking enemy bot', 'success'), 12000);
+            
+            setTimeout(() => {
+                this.disabled = false;
+                this.textContent = 'HACK COMPLETE - RESTART';
+            }, 13500);
+        });
+        
+        // Adjust canvas on resize
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Add initial log entries
+        setTimeout(() => addLogEntry('System security: BREACHED', 'error'), 500);
+        setTimeout(() => addLogEntry('Admin privileges: OBTAINED', 'success'), 1200);
+    </script>
+</body>
+</html>
